@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    container_name: community_library_web
+    ports:
+      - "8080:80"
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    container_name: community_library_db
+    environment:
+      MYSQL_DATABASE: community_library
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - community_library_mysql:/var/lib/mysql
+
+volumes:
+  community_library_mysql:
